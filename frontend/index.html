@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda - FlipPlay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav></nav>
+<main>
+<h1>Tontonan di FlipPlay</h1>
+<p class="status" role="status"></p>
+<div class="grid"></div>
+<div class="pager"></div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script>
+async function load(page = 1) {
+  const status = document.querySelector('.status');
+  const pager = document.querySelector('.pager');
+  status.textContent = 'Memuat konten...';
+  pager.replaceChildren();
+  try {
+    const result = await apiFetch(`/media?sort=latest&page=${page}`);
+    const last = result.meta.last_page;
+    document.querySelector('.grid').replaceChildren(...result.data.map((m) =>
+      el('article', {}, cover(m), el('h2', { textContent: m.title }), el('p', { textContent: `${m.type}, ${m.genre}, ${m.year}` }))));
+    status.textContent = result.data.length ? '' : 'Belum ada konten.';
+    for (const [text, to] of [['Lebih baru', page - 1], ['Lebih lama', page + 1]]) {
+      if (to >= 1 && to <= last) pager.append(el('button', { textContent: text, onclick: () => load(to) }));
+    }
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+load();
+</script>
+</body>
+</html>

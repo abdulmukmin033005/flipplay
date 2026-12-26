@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vibe Grid | FlipPlay</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS Output -->
+    <link rel="stylesheet" href="output.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-purple-600/15 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-indigo-600/15 blur-3xl"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md px-6 py-4 md:px-12">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 font-bold text-white shadow-lg shadow-purple-500/25">
+                    FP
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent">
+                        FlipPlay
+                    </h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">Discover your next vibe</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-4">
+                <span class="inline-flex items-center rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-medium text-purple-300">
+                    <span class="mr-1.5 h-2 w-2 rounded-full bg-purple-400 animate-pulse"></span>
+                    Vibe Grid v2.0
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6 py-12 md:px-10">
+
+        <!-- Hero Section -->
+        <section class="mb-12 text-center">
+            <span class="inline-block mb-3 rounded-full border border-purple-500/20 bg-purple-500/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-400 backdrop-blur-sm">
+                Discover • Explore • Enjoy
+            </span>
+
+            <h2 class="mb-4 text-4xl font-extrabold tracking-tight text-white md:text-6xl">
+                The Vibe Grid
+            </h2>
+
+            <p class="mx-auto mb-8 max-w-2xl text-base text-slate-400 md:text-lg">
+                Find your next favorite anime curated perfectly based on your current mood and atmosphere.
+            </p>
+
+            <!-- Unified Search Input -->
+            <div class="relative mx-auto max-w-xl">
+                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search anime by title..."
+                    class="w-full rounded-2xl border border-slate-800 bg-slate-900/80 pl-11 pr-5 py-4 text-white placeholder-slate-500 outline-none backdrop-blur-sm transition-all duration-300 focus:border-purple-500 focus:bg-slate-900 focus:ring-4 focus:ring-purple-500/10 shadow-xl"
+                >
+            </div>
+        </section>
+
+        <!-- Aura-Based Discovery (Filters) -->
+        <section class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold tracking-tight text-slate-200">
+                    Choose Your Aura
+                </h3>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button
+                    type="button"
+                    class="aura-btn group flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                    data-aura="all">
+                    <span>✨</span>
+                    <span>All Vibes</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="aura-btn group flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-5 py-2.5 text-sm font-medium text-slate-300 backdrop-blur-sm transition-all duration-300 hover:border-purple-500/50 hover:bg-slate-800 hover:text-white hover:scale-[1.02] active:scale-95"
+                    data-aura="energy">
+                    <span>⚡</span>
+                    <span>High Energy</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="aura-btn group flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-5 py-2.5 text-sm font-medium text-slate-300 backdrop-blur-sm transition-all duration-300 hover:border-purple-500/50 hover:bg-slate-800 hover:text-white hover:scale-[1.02] active:scale-95"
+                    data-aura="melancholy">
+                    <span>🌧️</span>
+                    <span>Melancholy</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="aura-btn group flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-5 py-2.5 text-sm font-medium text-slate-300 backdrop-blur-sm transition-all duration-300 hover:border-purple-500/50 hover:bg-slate-800 hover:text-white hover:scale-[1.02] active:scale-95"
+                    data-aura="binge">
+                    <span>🍿</span>
+                    <span>Binge Mode</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Status & Filter Info -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/60 pb-4">
+            <p id="resultInfo" class="text-sm font-medium text-slate-400">
+                Showing all recommendations
+            </p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="flex flex-col items-center justify-center py-16 text-center">
+            <div class="h-10 w-10 animate-spin rounded-full border-4 border-purple-500 border-t-transparent"></div>
+            <p class="mt-4 text-sm font-medium text-purple-300">Curating anime vibes...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div
+            id="error"
+            class="hidden mb-8 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-center text-sm font-medium text-red-400 backdrop-blur-sm"
+            role="alert">
+        </div>
+
+        <!-- Grid Cards Container -->
+        <section
+            id="animeGrid"
+            class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-slate-800/80 bg-slate-950/80 py-8 text-center text-xs text-slate-500">
+        <div class="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>FlipPlay &copy; 2026 • The Vibe Grid</p>
+            <p class="text-slate-600">Designed with Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Script -->
+    <script src="vibe-grid.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules/
+/vendor/
+/flipplay/node_modules/
+/flipplay/vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+/flipplay/.env
+/flipplay/.env.*
+!/flipplay/.env.example
+
+# Build output
+/dist/
+/build/
+
+# Logs and runtime files
+*.log
+npm-debug.log*
+/flipplay/storage/logs/*.log
+/flipplay/bootstrap/cache/*.php
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

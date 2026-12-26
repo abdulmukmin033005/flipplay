@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar - FlipPlay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav></nav>
+<main>
+<h1>Daftar akun</h1>
+<form novalidate>
+<label>Nama<input name="name" type="text" required></label><small data-error="name"></small>
+<label>Email<input name="email" type="email" required></label><small data-error="email"></small>
+<label>Password (min. 8)<input name="password" type="password" required></label><small data-error="password"></small>
+<label>Ulangi password<input name="password_confirmation" type="password" required></label><small data-error="password_confirmation"></small>
+<button type="submit">Daftar</button>
+<p class="status" role="status"></p>
+</form>
+</main>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script>
+handleForm(document.querySelector('form'), async (data) => {
+  await apiFetch('/register', { method: 'POST', body: JSON.stringify(Object.fromEntries(data)) });
+  sessionStorage.setItem('flash', 'Registrasi berhasil, silakan masuk.');
+  location.href = 'login.html';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+:root { color-scheme: dark; --bg: #020617; --panel: #0f172a; --text: #f1f5f9; --accent: #9333ea; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; padding: 1rem; border-bottom: 1px solid #1e293b; }
+a { color: #c4b5fd; }
+.brand { margin-right: auto; font-size: 1.5rem; font-weight: 900; text-decoration: none; }
+main { max-width: 64rem; margin: auto; padding: 1rem; }
+form { max-width: 26rem; }
+label { display: block; margin-top: .75rem; }
+input, select { display: block; box-sizing: border-box; width: 100%; padding: .5rem; background: var(--panel); color: var(--text); border: 1px solid #334155; border-radius: 4px; font: inherit; }
+small { color: #fca5a5; }
+button { margin: .5rem .5rem 0 0; padding: .5rem 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.5rem; }
+.cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--panel); border-radius: 8px; }
+.empty { display: grid; place-items: center; }
+article h2 { font-size: 1rem; margin: .5rem 0 0; }
+article p { margin: 0; color: #94a3b8; }
